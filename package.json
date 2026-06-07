@@ -1,0 +1,76 @@
+{
+  "name": "realdb",
+  "version": "0.1.0",
+  "description": "A local-first, reactive database for JavaScript & TypeScript. Works in browsers, Node.js, and edge runtimes.",
+  "homepage": "https://github.com/waelio/realdb#readme",
+  "keywords": [
+    "database",
+    "local-first",
+    "offline",
+    "reactive",
+    "indexeddb",
+    "sqlite",
+    "typescript",
+    "browser",
+    "node"
+  ],
+  "main": "lib/index.js",
+  "module": "lib/index.esm.js",
+  "types": "types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./lib/index.esm.js",
+      "require": "./lib/index.js",
+      "types": "./types/index.d.ts"
+    }
+  },
+  "files": [
+    "lib/*",
+    "types/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "test": "jest --config jest.config.json",
+    "test:watch": "jest --config jest.config.json --watch",
+    "test:coverage": "jest --config jest.config.json --coverage",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\" \"__tests__/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test && npm run lint",
+    "preversion": "npm run lint",
+    "version": "npm run format && git add -A src",
+    "postversion": "git push && git push --tags"
+  },
+  "author": {
+    "name": "Peace Marshal",
+    "email": "wahbehw@me.com",
+    "url": "https://waelio.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/waelio/realdb.git"
+  },
+  "bugs": {
+    "url": "https://github.com/waelio/realdb/issues"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "prettier": "^3.3.0",
+    "ts-jest": "^29.1.4",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
