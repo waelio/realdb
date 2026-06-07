@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>realdb — Ecosystem Reference</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d2e;
+      --surface2: #252840;
+      --border: #2e3252;
+      --accent: #6366f1;
+      --accent2: #8b5cf6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --code-bg: #0d0f18;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    .hero {
+      background: linear-gradient(135deg, #1a1d2e 0%, #252840 50%, #1e1b3a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #a5b4fc, #818cf8, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .hero .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+    }
+    .hero .meta {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .badge-green { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+    .badge-purple { background: rgba(99,102,241,0.15); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
+    .badge-amber { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+
+    /* ── Sections ── */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-num {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    h2 { font-size: 1.25rem; font-weight: 600; color: var(--text); }
+    h3 { font-size: 1rem; font-weight: 600; color: #a5b4fc; margin: 1.25rem 0 0.75rem; }
+
+    /* ── Tables ── */
+    table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.9rem; }
+    th {
+      text-align: left;
+      padding: 0.6rem 1rem;
+      background: var(--surface2);
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    th:first-child { border-radius: 8px 0 0 8px; }
+    th:last-child { border-radius: 0 8px 8px 0; }
+    td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(99,102,241,0.04); }
+
+    /* ── Code blocks ── */
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: #c9d1d9;
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: var(--code-bg);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      color: #a5b4fc;
+    }
+    pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+
+    /* ── Status indicators ── */
+    .status-built { color: var(--green); font-weight: 600; }
+    .status-planned { color: var(--amber); }
+    .yes { color: var(--green); }
+    .no { color: var(--red); opacity: 0.7; }
+
+    /* ── Architecture diagram ── */
+    .arch {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.9;
+      color: #c9d1d9;
+      overflow-x: auto;
+    }
+    .arch .highlight { color: #a5b4fc; font-weight: bold; }
+    .arch .new { color: #34d399; }
+    .arch .cloud { color: #60a5fa; }
+
+    /* ── Grid ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; color: #a5b4fc; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* ── Rule list ── */
+    .rule-list { list-style: none; }
+    .rule-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+    .rule-list li:last-child { border-bottom: none; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: white; color: #1a1a2e; padding: 1rem; }
+      .hero { background: #f0f0ff; border-color: #d0d0ff; }
+      .hero h1 { -webkit-text-fill-color: #4f46e5; }
+      .section { background: #f8f8ff; border-color: #e0e0f0; break-inside: avoid; }
+      pre, .arch { background: #f4f4f8; border-color: #e0e0f0; color: #2d2d4e; }
+      code { background: #eeeeff; color: #4f46e5; }
+      th { background: #e8e8f8; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Hero ── -->
+<div class="hero">
+  <h1>realdb — Ecosystem Reference</h1>
+  <p class="subtitle">Architecture, design decisions, integration patterns, and roadmap for <code>realdb</code> and the broader <code>@waelio</code> package ecosystem.</p>
+  <div class="meta">
+    <span class="badge badge-green">✅ 35 Tests Passing</span>
+    <span class="badge badge-purple">🔷 Pure TypeScript</span>
+    <span class="badge badge-amber">🔌 Pluggable Adapters</span>
+    <span class="badge badge-purple">⚡ Reactive</span>
+    <span class="badge badge-green">0 Runtime Dependencies</span>
+  </div>
+  <p style="margin-top:1.25rem;font-size:0.82rem;color:var(--muted);">Last updated: June 2026 &nbsp;·&nbsp; Open in browser → File → Print → Save as PDF</p>
+</div>
+
+<!-- ── 1. What is realdb ── -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <h2>What is realdb?</h2>
+  </div>
+  <p style="color:var(--muted);margin-bottom:1rem;">A <strong style="color:var(--text)">local-first, reactive document database</strong> for JavaScript &amp; TypeScript — written from scratch, no native dependencies, no Realm/Mongo code.</p>
+  <div class="grid-2">
+    <div class="card">
+      <h4>✅ What it IS</h4>
+      <p>An in-process document store. The local-first layer of the ecosystem. Complementary to all other @waelio packages. Platform-agnostic via adapters.</p>
+    </div>
+    <div class="card">
+      <h4>❌ What it is NOT</h4>
+      <p>Not a fork of Realm.js. Not a replacement for Pinia or uStore. Not a server. Does not require Realm, MongoDB, or any native binary.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── 2. Architecture ── -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <h2>Architecture Diagram</h2>
+  </div>
+  <div class="arch">
+<pre style="background:none;border:none;padding:0;color:inherit;">
+  ┌──────────────────────────────────────────────┐
+  │            Your App / UI                     │
+  │   (Vue · Nuxt · React · Quasar · RN)         │
+  └────────────────────┬─────────────────────────┘
+                       │
+         ┌─────────────▼─────────────┐
+         │          PINIA            │
+         │   Vue reactive state      │
+         │   Components read here    │
+         └─────────────┬─────────────┘
+                       │ backed by
+         ┌─────────────▼─────────────┐
+         │      @waelio/ustore       │
+         │  Universal key/value      │
+         │  bridge (local · pinia    │
+         │  session · secure · IDB)  │
+         └─────────────┬─────────────┘
+                       │
+         ┌─────────────▼─────────────┐
+         │  <span class="new">★  realdb  ★</span>             │  ← central local-first layer
+         │  Document collections     │
+         │  Typed queries            │
+         │  Reactive subscribe()     │
+         │  Pluggable adapters       │
+         └──────┬──────────┬─────────┘
+                │          │
+    ┌───────────▼──┐  ┌────▼──────────────┐
+    │<span class="cloud"> @waelio/sync  </span>│  │<span class="cloud"> @waelio/data     </span>│
+    │<span class="cloud"> Cloudflare KV </span>│  │<span class="cloud"> Node JSON + SSE  </span>│
+    └──────────────┘  └───────────────────┘
+</pre>
+  </div>
+</div>
+
+<!-- ── 3. Package Map ── -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <h2>Package Map</h2>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Package</th><th>Role</th><th>Style</th><th>Platform</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>realdb</code></td><td>Local-first reactive DB</td><td>Document store</td><td>Universal</td></tr>
+      <tr><td><code>@waelio/sync</code></td><td>Cloud KV (Cloudflare Worker)</td><td>REST API + npm SDK</td><td>Edge / Cloud</td></tr>
+      <tr><td><code>@waelio/data</code></td><td>Local Node.js JSON DB + HTTP</td><td>Key/value + SSE</td><td>Node.js</td></tr>
+      <tr><td><code>@waelio/ustore</code></td><td>Universal storage bridge</td><td>Key/value</td><td>Universal</td></tr>
+      <tr><td><code>@waelio/ustore</code> Pinia adapter</td><td>Pinia ↔ any storage</td><td>Key/value</td><td>Vue / Nuxt</td></tr>
+      <tr><td><code>waelio-utils</code></td><td>Shared helpers (legacy)</td><td>Utility functions</td><td>Universal</td></tr>
+      <tr><td><code>@waelio/messaging</code></td><td>Socket.io messaging bridge</td><td>Real-time</td><td>Browser</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ── 4. Layer Responsibilities ── -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <h2>Each Layer's Job</h2>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Layer</th><th>Job</th><th>Persists?</th><th>Reactive?</th><th>Style</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Pinia</strong></td>
+        <td>UI state — what components see right now</td>
+        <td><span class="no">❌ resets on refresh</span></td>
+        <td><span class="yes">✅ Vue reactivity</span></td>
+        <td>Any</td>
+      </tr>
+      <tr>
+        <td><strong>@waelio/ustore</strong></td>
+        <td>Bridge — persists Pinia state across refreshes</td>
+        <td><span class="yes">✅</span></td>
+        <td><span class="no">❌</span></td>
+        <td>Key/value</td>
+      </tr>
+      <tr>
+        <td><strong>realdb</strong></td>
+        <td>Structured data — collections, queries, sync</td>
+        <td><span class="yes">✅ (with adapter)</span></td>
+        <td><span class="yes">✅ subscribe()</span></td>
+        <td>Document</td>
+      </tr>
+      <tr>
+        <td><strong>@waelio/sync</strong></td>
+        <td>Cloud KV — sync across devices</td>
+        <td><span class="yes">✅ Cloudflare KV</span></td>
+        <td><span class="no">❌</span></td>
+        <td>REST API</td>
+      </tr>
+      <tr>
+        <td><strong>@waelio/data</strong></td>
+        <td>Local server — Node.js JSON + SSE events</td>
+        <td><span class="yes">✅ JSON file</span></td>
+        <td><span class="yes">✅ SSE</span></td>
+        <td>Key/value + HTTP</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin-top:1rem;font-size:0.88rem;color:var(--muted);">
+    💡 <strong style="color:var(--text)">Key insight:</strong> <code>@waelio/ustore</code> and <code>realdb</code> are NOT competitors.
+    uStore = <code>set('theme', 'dark')</code> — realdb = <code>find({ filter: [...] })</code>
+  </p>
+</div>
+
+<!-- ── 5. Adapter Options ── -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <h2>Adapter Options by Platform</h2>
+  </div>
+  <h3>🖥️ Frontend (Browser)</h3>
+  <table>
+    <thead><tr><th>Adapter</th><th>Status</th><th>Persists?</th><th>Best for</th></tr></thead>
+    <tbody>
+      <tr><td><code>MemoryAdapter</code></td><td><span class="status-built">✅ Built</span></td><td><span class="no">❌</span></td><td>Dev, SSR, tests</td></tr>
+      <tr><td><code>LocalStorageAdapter</code></td><td><span class="status-built">✅ Built</span></td><td><span class="yes">✅</span></td><td>Simple browser apps</td></tr>
+      <tr><td><code>IndexedDBAdapter</code></td><td><span class="status-planned">🔜 Planned</span></td><td><span class="yes">✅ 50MB+</span></td><td>Vue / Nuxt / Quasar / React</td></tr>
+      <tr><td><code>SyncAdapter</code></td><td><span class="status-planned">🔜 Planned</span></td><td><span class="yes">✅ Cloud</span></td><td>Online apps via @waelio/sync</td></tr>
+    </tbody>
+  </table>
+  <h3>⚙️ Backend (Node / Edge)</h3>
+  <table>
+    <thead><tr><th>Adapter</th><th>Status</th><th>Persists?</th><th>Best for</th></tr></thead>
+    <tbody>
+      <tr><td><code>MemoryAdapter</code></td><td><span class="status-built">✅ Built</span></td><td><span class="no">❌</span></td><td>Tests, serverless per-request</td></tr>
+      <tr><td><code>DataAdapter</code></td><td><span class="status-planned">🔜 Planned</span></td><td><span class="yes">✅ JSON</span></td><td>Wraps @waelio/data</td></tr>
+      <tr><td><code>KVAdapter</code></td><td><span class="status-planned">🔜 Planned</span></td><td><span class="yes">✅ Cloud</span></td><td>Cloudflare Workers KV</td></tr>
+      <tr><td><code>SQLiteAdapter</code></td><td><span class="status-planned">🔜 Planned</span></td><td><span class="yes">✅</span></td><td>Node.js server, Cloudflare D1</td></tr>
+    </tbody>
+  </table>
+  <h3>📱 Mobile (React Native / Expo)</h3>
+  <table>
+    <thead><tr><th>Adapter</th><th>Status</th><th>Persists?</th><th>Best for</th></tr></thead>
+    <tbody>
+      <tr><td><code>AsyncStorageAdapter</code></td><td><span class="status-planned">🔜 Planned</span></td><td><span class="yes">✅</span></td><td>React Native</td></tr>
+      <tr><td><code>ExpoSQLiteAdapter</code></td><td><span class="status-planned">🔜 Planned</span></td><td><span class="yes">✅</span></td><td>Expo apps</td></tr>
+      <tr><td><code>MMKVAdapter</code></td><td><span class="status-planned">🔜 Planned</span></td><td><span class="yes">✅ Fast</span></td><td>High-perf RN apps</td></tr>
+    </tbody>
+  </table>
+  <pre>// Same code — swap the adapter per environment
+const db = new RealDB({ name: 'app', adapter: new IndexedDBAdapter() })   // Browser
+const db = new RealDB({ name: 'app', adapter: new KVAdapter(env.KV) })    // Cloudflare Worker
+const db = new RealDB({ name: 'app', adapter: new AsyncStorageAdapter() }) // React Native
+
+// All collections work identically ✨
+const tasks = db.collection&lt;Task&gt;('tasks')
+await tasks.insert({ title: 'Works everywhere', done: false })</pre>
+</div>
+
+<!-- ── 6. Current Status ── -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <h2>Current Build Status — 35/35 Tests ✅</h2>
+  </div>
+  <table>
+    <thead><tr><th>File</th><th>Description</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><code>src/types.ts</code></td><td>All type definitions</td><td><span class="status-built">✅</span></td></tr>
+      <tr><td><code>src/utils.ts</code></td><td>ID generation, filters, helpers</td><td><span class="status-built">✅</span></td></tr>
+      <tr><td><code>src/collection.ts</code></td><td>Full CRUD + subscriptions + query engine</td><td><span class="status-built">✅</span></td></tr>
+      <tr><td><code>src/database.ts</code></td><td>RealDB main class, collection registry</td><td><span class="status-built">✅</span></td></tr>
+      <tr><td><code>src/adapters/memory.adapter.ts</code></td><td>In-memory adapter</td><td><span class="status-built">✅</span></td></tr>
+      <tr><td><code>src/adapters/localstorage.adapter.ts</code></td><td>Browser LocalStorage adapter</td><td><span class="status-built">✅</span></td></tr>
+      <tr><td><code>__tests__/collection.test.ts</code></td><td>17 unit tests — CRUD, queries, subscriptions</td><td><span class="status-built">✅</span></td></tr>
+      <tr><td><code>__tests__/e2e.test.ts</code></td><td>18 E2E scenarios — blog, pagination, filters, reactive</td><td><span class="status-built">✅</span></td></tr>
+    </tbody>
+  </table>
+  <h3>🔜 Next Steps (discuss before building)</h3>
+  <ul class="rule-list" style="margin-top:0.5rem;">
+    <li>🔷 <strong>IndexedDBAdapter</strong> — largest win for Vue/Nuxt/Quasar frontends</li>
+    <li>🔷 <strong>SyncAdapter</strong> — bridges realdb ↔ @waelio/sync cloud</li>
+    <li>🔷 <strong>KVAdapter</strong> — Cloudflare Workers native storage</li>
+    <li>🔷 <strong>Pinia plugin</strong> — <code>useRealCollection()</code> Vue composable</li>
+    <li>🔷 <strong>AsyncStorageAdapter</strong> — React Native / mobile door</li>
+    <li>🔷 <strong>ESM build</strong> — proper dual CJS + ESM output</li>
+  </ul>
+</div>
+
+<!-- ── 7. Filter Reference ── -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <h2>Filter Operators Reference</h2>
+  </div>
+  <table>
+    <thead><tr><th>Operator</th><th>Description</th><th>Example value</th></tr></thead>
+    <tbody>
+      <tr><td><code>eq</code></td><td>Equal</td><td><code>{ field: 'done', op: 'eq', value: true }</code></td></tr>
+      <tr><td><code>neq</code></td><td>Not equal</td><td><code>{ field: 'role', op: 'neq', value: 'guest' }</code></td></tr>
+      <tr><td><code>gt</code></td><td>Greater than</td><td><code>{ field: 'age', op: 'gt', value: 18 }</code></td></tr>
+      <tr><td><code>gte</code></td><td>Greater or equal</td><td><code>{ field: 'price', op: 'gte', value: 10 }</code></td></tr>
+      <tr><td><code>lt</code></td><td>Less than</td><td><code>{ field: 'stock', op: 'lt', value: 5 }</code></td></tr>
+      <tr><td><code>lte</code></td><td>Less or equal</td><td><code>{ field: 'score', op: 'lte', value: 100 }</code></td></tr>
+      <tr><td><code>in</code></td><td>Value in array</td><td><code>{ field: 'tag', op: 'in', value: ['a','b'] }</code></td></tr>
+      <tr><td><code>nin</code></td><td>Value not in array</td><td><code>{ field: 'status', op: 'nin', value: ['deleted'] }</code></td></tr>
+      <tr><td><code>contains</code></td><td>String contains</td><td><code>{ field: 'title', op: 'contains', value: 'db' }</code></td></tr>
+      <tr><td><code>startsWith</code></td><td>String prefix</td><td><code>{ field: 'name', op: 'startsWith', value: 'W' }</code></td></tr>
+      <tr><td><code>endsWith</code></td><td>String suffix</td><td><code>{ field: 'email', op: 'endsWith', value: '.com' }</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ── 8. Working Agreement ── -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <h2>Working Agreement</h2>
+  </div>
+  <div class="grid-2">
+    <div>
+      <h3>✅ Always</h3>
+      <ul class="rule-list">
+        <li>✅ Propose changes as a plan before writing code</li>
+        <li>✅ Explain what could go wrong first</li>
+        <li>✅ Keep changes scoped — touch only what's needed</li>
+        <li>✅ Run tests before calling anything done</li>
+        <li>✅ Communicate at every step</li>
+      </ul>
+    </div>
+    <div>
+      <h3>❌ Never</h3>
+      <ul class="rule-list">
+        <li>❌ Make big moves without approval</li>
+        <li>❌ Assume silence means yes</li>
+        <li>❌ Refactor outside the current task</li>
+        <li>❌ Add dependencies without discussion</li>
+        <li>❌ Change public APIs without review</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:1.25rem;padding:1rem;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:8px;font-size:0.9rem;">
+    💬 <strong>Rule:</strong> Talk first. Build second. Nothing that could jeopardize the project gets implemented without discussion and approval first.
+  </p>
+</div>
+
+<div class="footer">
+  <p>realdb Ecosystem Reference · Generated June 2026 · <strong>Open in browser → File → Print → Save as PDF</strong></p>
+</div>
+
+</body>
+</html>
