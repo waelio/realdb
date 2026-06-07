@@ -1,10 +1,10 @@
-# realdb
+# @waelio/realdb
 
 > A **local-first, reactive database** for JavaScript & TypeScript.  
 > Works in browsers, Node.js, and edge runtimes — no native dependencies.
 
 ```ts
-import { RealDB } from 'realdb'
+import { RealDB } from '@waelio/realdb'
 
 interface Task { title: string; done: boolean }
 
@@ -36,7 +36,7 @@ tasks.subscribe((event) => {
 ## Installation
 
 ```bash
-npm install realdb
+npm install @waelio/realdb
 ```
 
 ---
@@ -44,7 +44,7 @@ npm install realdb
 ## Quick Start
 
 ```ts
-import { RealDB, LocalStorageAdapter } from 'realdb'
+import { RealDB, LocalStorageAdapter } from '@waelio/realdb'
 
 interface Note { text: string; pinned: boolean }
 
@@ -93,7 +93,7 @@ sub.unsubscribe() // stop listening
 Bring your own by implementing the `StorageAdapter` interface:
 
 ```ts
-import type { StorageAdapter } from 'realdb'
+import type { StorageAdapter } from '@waelio/realdb'
 
 class MyAdapter implements StorageAdapter {
   name = 'my-adapter'
