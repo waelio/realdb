@@ -1,8 +1,11 @@
 {
-  "name": "realdb",
+  "name": "@waelio/realdb",
   "version": "0.1.0",
   "description": "A local-first, reactive database for JavaScript & TypeScript. Works in browsers, Node.js, and edge runtimes.",
   "homepage": "https://github.com/waelio/realdb#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "database",
     "local-first",
