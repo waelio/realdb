@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request: {}
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run tests with coverage
+        run: npm run test:coverage
+
+      - name: Build dual CJS/ESM outputs
+        run: npm run build
+
+      - name: Smoke test ESM and CJS entrypoints
+        run: |
+          node --input-type=module -e "import { RealDB, MemoryAdapter, IndexedDBAdapter, LocalStorageAdapter } from './lib/esm/index.js'; import { FileAdapter } from './lib/esm/node.js'; if (!RealDB || !MemoryAdapter || !IndexedDBAdapter || !LocalStorageAdapter || !FileAdapter) process.exit(1); console.log('ESM smoke test OK');"
+          node -e "const main = require('./lib/index.js'); const nodeEntry = require('./lib/node.js'); if (!main.RealDB || !main.IndexedDBAdapter || !nodeEntry.FileAdapter) process.exit(1); console.log('CJS smoke test OK');"

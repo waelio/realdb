@@ -39,12 +39,31 @@ export class MemoryAdapter implements StorageAdapter {
     this.getCollection(collectionName).set(d.id, doc)
   }
 
+  async putMany(collectionName: string, docs: unknown[]): Promise<void> {
+    const col = this.getCollection(collectionName)
+    for (const doc of docs) {
+      const d = doc as { id: DocumentId }
+      col.set(d.id, doc)
+    }
+  }
+
   async delete(collectionName: string, id: DocumentId): Promise<void> {
     this.getCollection(collectionName).delete(id)
   }
 
+  async deleteMany(collectionName: string, ids: DocumentId[]): Promise<void> {
+    const col = this.getCollection(collectionName)
+    for (const id of ids) {
+      col.delete(id)
+    }
+  }
+
   async clear(collectionName: string): Promise<void> {
     this.getCollection(collectionName).clear()
+  }
+
+  async listCollections(): Promise<string[]> {
+    return Array.from(this.store.keys())
   }
 
   async destroy(): Promise<void> {
